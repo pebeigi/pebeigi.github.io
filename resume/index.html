@@ -66,22 +66,46 @@
       }
       .headline-row {
         margin-top: 5px;
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
+        display: flex;
+        justify-content: center;
         align-items: center;
       }
       .headline {
         margin-top: 0;
         color: var(--muted);
         font-size: 14px;
-        justify-self: center;
+        text-align: center;
+        max-width: 92%;
       }
       .headline-left {
+        position: absolute;
+        top: 0;
+        right: 0;
         color: #94a3b8;
         font-size: 11px;
-        justify-self: end;
         text-align: right;
         white-space: nowrap;
+        line-height: 1.3;
+      }
+      header {
+        position: relative;
+      }
+      .auth-banner {
+        margin: 0 0 8px 0;
+        line-height: 1.25;
+      }
+      .auth-banner .auth-main {
+        color: #c0392b;
+        font-weight: 700;
+        font-size: 16px;
+        margin: 0;
+        white-space: nowrap;
+      }
+      .auth-banner .auth-sub {
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 400;
+        margin: 3px 0 0 0;
       }
       .contact {
         margin-top: 3px;
@@ -216,6 +240,13 @@
       }
       .pub-title { color: var(--text); }
       .pub-venue { color: var(--muted); white-space: nowrap; text-align: right; font-size: 12px; }
+
+      .pub-venue a.venue-link {
+        color: inherit;
+        text-decoration: none;
+        font-style: normal;
+        font-size: inherit;
+      }
       .pub-highlight { color: #1d4ed8; }
       .pub-footnote-marker { font-size: 0.75em; vertical-align: super; margin-left: 2px; }
       .publication-footnotes {
@@ -303,7 +334,7 @@
       }
 
       @media print {
-        @page { size: 9in 12.26in; margin: 1.5mm; }
+        @page { size: 9in 13.0in; margin: 1.5mm; }
         body {
           background: #fff;
           font-family: Arial, Helvetica, sans-serif;
@@ -378,12 +409,14 @@
 
       <main class="card">
         <header style="text-align:center;">
-          <p style="color:#c0392b; font-weight:700; font-size:16px; margin:0 0 6px 0; line-height:1.25; white-space:nowrap;">Authorized to work in the U.S. without restrictions.</p>
+          <div class="headline-left">Based in Santa Clara, CA &amp; Washington, DC<br />Open to Relocate</div>
+          <div class="auth-banner">
+            <p class="auth-main">Authorized to work in the U.S. without restrictions.</p>
+            <p class="auth-sub">No sponsorship or visa-based work authorization (CPT, OPT, H-1B, or otherwise) required.</p>
+          </div>
           <h1>Peter Beigi<span class="name-suffix">, PhD Student</span></h1>
           <div class="headline-row">
-            <div aria-hidden="true"></div>
-            <div class="headline">Autonomous Driving Researcher and Machine Learning Engineer</div>
-            <div class="headline-left">Based in Santa Clara, CA &amp; Washington, DC<br />Open to Relocate</div>
+            <div class="headline">Autonomous Driving &amp; Machine Learning Researcher | Planning, Reinforcement Learning &amp; World Models</div>
           </div>
           <div class="contact">
             <a class="contact-link" href="mailto:beigi@gwu.edu">
@@ -424,7 +457,7 @@
             <section class="section">
               <h2>Professional Summary</h2>
               <p class="small">
-                Develops perception, prediction, and decision-making systems for autonomous driving. Experienced in building scalable ML pipelines using large-scale multimodal datasets across simulation and real-world environments.
+                Develops learning-based planning, prediction, and decision-making systems for autonomous driving, specializing in generative world models, reinforcement and imitation learning, multi-agent trajectory generation, and closed-loop simulation using large-scale multimodal driving data.
               </p>
             </section>
 
@@ -441,9 +474,9 @@
                   <div class="item-loc">Urbana-Champaign, IL</div>
                 </div>
                 <ul>
-                  <li>Working with <a class="link-note" href="https://scholar.google.com/citations?user=lW4PAysAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Prof. Talebpour</a> on developing advanced approaches including foundation models, vision-language architectures, diffusion models, imitation learning, and reinforcement learning, leveraging large-scale driving data.</li>
-                  <li>Developed a utility-guided residual multi-agent RL framework for decentralized spatial negotiation and trajectory generation in weakly structured traffic <a class="link-note" href="../publications/Utility_guided_Residual_MARL_for_Trajectory_Generation.pdf" target="_blank" rel="noopener noreferrer">[paper]</a> <a class="link-note" href="https://github.com/pebeigi/U-ResMARL" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
-                  <li>Developed plan-conditioned diffusion world models for negotiation at unprotected conflict points <a class="link-note" href="https://openreview.net/pdf?id=pYTJAUmeKJ" target="_blank" rel="noopener noreferrer">[paper]</a> <a class="link-note" href="https://github.com/pebeigi/MaC-PDWM" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
+                  <li>Researched foundation models, vision-language models (VLMs), diffusion models, imitation learning, and reinforcement learning for autonomous driving using large-scale multimodal datasets with <a class="link-note" href="https://scholar.google.com/citations?user=lW4PAysAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Prof. Talebpour</a>.</li>
+                  <li>Developed a utility-guided residual multi-agent reinforcement learning (MARL) framework with behavior-aware reward design for decentralized decision-making and interactive trajectory generation <a class="link-note" href="https://github.com/pebeigi/U-ResMARL" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
+                  <li>Developed controllable, plan-conditioned diffusion world models for multi-agent trajectory generation and interactive decision-making at unprotected conflict points <a class="link-note" href="https://openreview.net/pdf?id=pYTJAUmeKJ" target="_blank" rel="noopener noreferrer">[paper]</a> <a class="link-note" href="https://github.com/pebeigi/MaC-PDWM" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
                 </ul>
               </div>
 
@@ -457,9 +490,9 @@
                   <div class="item-loc">McLean, VA</div>
                 </div>
                 <ul>
-                  <li>Leading development of trajectory generation models for ADAS (using physics-based, DL-based and RL-based frameworks), and integrating AV behavior models into large-scale microsimulation (SUMO) tools <a class="link-note" href="https://github.com/pebeigi/NGM" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
-                  <li>Developed and validated perception (sensor fusion, detection, segmentation) and planning (map generalization, localization) algorithms using LiDAR, radar, and video data for enhanced AV situational awareness and mixed-traffic simulation <a class="link-note" href="https://github.com/ava-share" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
-                  <li>Built an end-to-end computer vision pipeline (Faster R-CNN, multi-camera MOT, BEV transformation, recursive state estimation, SIFT feature matching, and annotation/data processing) to extract trajectories and support motion prediction on 11,000+ vehicle-km of AV-human interaction data <a class="link-note" href="https://github.com/ylinzhang12/TGSIM-trajectory-pipeline" target="_blank" rel="noopener noreferrer">[code]</a> <a class="link-note" href="https://catalog.data.gov/dataset/third-generation-simulation-data-tgsim?from_hint=eyJxIjoiVEdTSU0iLCJzb3J0IjoicmVsZXZhbmNlIn0%3D" target="_blank" rel="noopener noreferrer">[Data]</a> <span class="link-footnote">*published by USDOT</span>.</li>
+                  <li>Leading the development of learning-based motion planning, trajectory generation, and decision-making policies using physics-based models, deep learning, and reinforcement learning, with integration into large-scale traffic simulation frameworks <a class="link-note" href="https://github.com/pebeigi/NGM" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
+                  <li>Developed and validated multimodal perception and planning algorithms using LiDAR, radar, and camera data, including sensor fusion, detection, segmentation, localization, and map generalization <a class="link-note" href="https://github.com/ava-share" target="_blank" rel="noopener noreferrer">[code]</a>.</li>
+                  <li>Built an end-to-end computer vision pipeline for multi-object tracking, BEV transformation, recursive state estimation, and trajectory extraction, supporting motion prediction using 11,000+ vehicle-km of naturalistic AV–human interaction data <a class="link-note" href="https://github.com/ylinzhang12/TGSIM-trajectory-pipeline" target="_blank" rel="noopener noreferrer">[code]</a> <a class="link-note" href="https://catalog.data.gov/dataset/third-generation-simulation-data-tgsim?from_hint=eyJxIjoiVEdTSU0iLCJzb3J0IjoicmVsZXZhbmNlIn0%3D" target="_blank" rel="noopener noreferrer">[Data]</a> <span class="link-footnote">*published by USDOT</span>.</li>
                 </ul>
               </div>
 
@@ -473,8 +506,8 @@
                   <div class="item-loc">Washington, DC</div>
                 </div>
                 <ul>
-                  <li>Engineered model observability and traceability by developing Logsim DAGs to capture closed-loop metrics, improving experiment reproducibility for the autonomous stack.</li>
-                  <li>Led creation of an integrated simulation-AI pipeline combining SUMO, CARLA, and Python APIs for closed-loop decision-making experiments using real-time data (trajectory) streaming using twelve 5G-connected cameras.</li>
+                  <li>Developed logging and simulation DAGs to evaluate closed-loop autonomous driving performance, enabling model observability and reproducible experimentation.</li>
+                  <li>Developed an integrated multi-agent simulation and AI framework using SUMO, CARLA, and Python APIs for closed-loop policy evaluation and interactive decision-making, supported by real-time trajectory streaming from twelve 5G-connected cameras.</li>
                 </ul>
               </div>
 
@@ -493,7 +526,7 @@
                   <div class="item-loc">Washington, DC</div>
                 </div>
                 <ul>
-                  <li>Developed multi-modal deep learning time-series models (LSTM/GRU) integrating smartphone and AV sensor data to detect driver behavior and health incident risks, outperforming traditional methods by 9%.</li>
+                  <li>Developed multimodal deep learning time-series models (LSTM/GRU) integrating smartphone and AV sensor data to detect driver behavior and health incident risks, outperforming traditional methods by 9%.</li>
                   <li>Developed a real-time NVIDIA Jetson/mobile driver monitoring system using AWS IoT pipelines and Alexa integration for in-vehicle alerts and control.</li>
                 </ul>
               </div>
@@ -505,11 +538,13 @@
           <aside class="side-col">
             <section class="section">
               <h2>Technical Skills</h2>
-              <div class="skill-line"><strong>Programming:</strong> Python, ROS, MySQL, Git</div>
-              <div class="skill-line"><strong>Libraries:</strong> PyTorch, Diffusers, Transformers,OpenCV, RLlib, Gymnasium, Scikit-learn, Keras, Ultralytics</div>
-              <div class="skill-line"><strong>Cloud Computing Platform:</strong> Azure ML</div>
-              <div class="skill-line"><strong>Datasets:</strong> Waymo Motion, Waymo Perception, nuScenes, Argoverse 2, TGSIM, HighD, INTERACTION</div>
-              <div class="skill-line"><strong>Tools:</strong> CARLA, Unity, Power BI, Tableau, SUMO, VISSIM, Synchro, SIDRA</div>
+              <div class="skill-line"><strong>Programming:</strong> Python, ROS, Git, SQL</div>
+              <div class="skill-line"><strong>Machine Learning:</strong> Deep Reinforcement Learning, MARL, Imitation Learning, Diffusion Models, Transformers, Vision-Language Models, Generative World Models</div>
+              <div class="skill-line"><strong>RL Methods:</strong> PPO, MAPPO, CTDE, Reward Design</div>
+              <div class="skill-line"><strong>Libraries:</strong> PyTorch, Diffusers, Transformers, RLlib, Gymnasium, OpenCV, scikit-learn, Keras, Ultralytics</div>
+              <div class="skill-line"><strong>Simulation:</strong> CARLA, SUMO, Unity, VISSIM</div>
+              <div class="skill-line"><strong>Datasets:</strong> Waymo Motion, Waymo Perception, nuScenes, Argoverse 2, TGSIM, highD, INTERACTION</div>
+              <div class="skill-line"><strong>Cloud Computing:</strong> Azure ML, AWS IoT</div>
             </section>
 
             <section class="section">
@@ -540,47 +575,35 @@
               </ul>
             </section>
 
-            <section class="section">
-              <h2>Work Authorization</h2>
-              <div class="small work-auth-text">
-                <p>No sponsorship or visa-based work authorization (CPT, OPT, H-1B, or otherwise) required.</p>
-                <p><strong>Available to start immediately.</strong> Available with 3 days' notice for positions in the DC and Bay Area. Available with 2 weeks' notice for positions in other locations.</p>
-              </div>
-            </section>
           </aside>
 
           <section class="section pub-section">
-              <h2 class="section-with-meta"><span>Selected Publications</span><span class="section-head-meta">h-index: 6 / citation: 246</span></h2>
+              <h2 class="section-with-meta"><span>Selected Publications</span><span class="section-head-meta">h-index: 6 / citation: 274</span></h2>
               <ul class="pub-list">
-                <li><div class="pub-row"><span class="pub-title">"Utility-Guided Residual Multi-Agent Reinforcement Learning for Closed-Loop Interactive Driving" <a class="link-note" href="https://github.com/pebeigi/U-ResMARL" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">IEEE T-ITS (under review)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Toward Autonomous Driving in Weak-Lane Freeway Traffic: A Naturalistic Trajectory Dataset and Comparative Evaluation of Interaction Models" <a class="link-note" href="https://github.com/pebeigi/AD-in-Weak-Lane-Traffic" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">TR-C (under review)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Empirically Calibrated Differential Games for Simulating Driver Interactions" <a class="link-note" href="https://arxiv.org/abs/2610.32276" target="_blank" rel="noopener noreferrer">[arXiv]</a> <a class="link-note" href="https://catalog.data.gov/dataset/third-generation-simulation-data-tgsim-foggy-bottom-trajectories" target="_blank" rel="noopener noreferrer">[data]</a></span><span class="pub-venue">IEEE T-ITS (under review); Oral at INFORMS</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Complete Street Design informed by Multi-Agent Simulation" <a class="link-note" href="https://arxiv.org/abs/2610.27509" target="_blank" rel="noopener noreferrer">[arXiv]</a></span><span class="pub-venue">TRR (under review)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Motion as Communication: Plan-Conditioned Diffusion World Models for Negotiation at Unprotected Conflict Points" <a class="link-note" href="https://openreview.net/pdf?id=pYTJAUmeKJ" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/pebeigi/MaC-PDWM" target="_blank" rel="noopener noreferrer">[code]</a><sup class="pub-footnote-marker"><a href="#note-robowomo">[1]</a></sup></span><span class="pub-venue">IROS 2026</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Bridging Perception, Planning and Control: A System-Level Validation of a Microscopic Acceleration Model for Longitudinal Autonomous Driving" <a class="link-note" href="https://openreview.net/pdf?id=cyqvgtoDfs" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/pebeigi/AV-SysVal" target="_blank" rel="noopener noreferrer">[code]</a><sup class="pub-footnote-marker"><a href="#note-bemhat">[2]</a></sup></span><span class="pub-venue">IROS 2026</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Deep Reinforcement Learning Under Partial Observability: Co-Simulation and Penetration-Aware Policy Learning for Traffic Control" <a class="link-note" href="https://github.com/pebeigi/PAPL-TSC" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">IEEE VTC Fall (2026)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Diffusion Process-Based Model for Network Trajectory Propagation" <a class="link-note" href="https://doi.org/10.1109/TITS.2026.3655561" target="_blank" rel="noopener noreferrer">[pdf]</a></span><span class="pub-venue">IEEE T-ITS (2026)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Percolation-Based Cloud Computing Framework for Network Reliability Assessment" <a class="link-note" href="https://doi.org/10.1109/ICMI65310.2025.11139838" target="_blank" rel="noopener noreferrer">[pdf]</a></span><span class="pub-venue">IEEE ICMI (2025)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"A Hybrid Genetic Algorithm and Reinforcement Learning Approach for Vulnerable Road User Modeling" <a class="link-note" href="https://github.com/pebeigi/Paper_GA_RL_VRU_Calibration" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">TRR (2026)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"A Deep Reinforcement Learning Control to Explore Impact of V2X Connectivity on Intersection Performance" <a class="link-note" href="https://doi.org/10.1177/03611981251384965" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/wissamsleiman/Deep-Reinforcement-Learning-for-Traffic-Signal-Control" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">TRR (2025)</span></div></li>
-                <li><div class="pub-row"><span class="pub-title">"Third Generation Simulation Dataset" <a class="link-note" href="https://doi.org/10.1177/03611981241257257" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/ylinzhang12/TGSIM-trajectory-pipeline" target="_blank" rel="noopener noreferrer">[code]</a> <a class="link-note" href="https://catalog.data.gov/dataset/third-generation-simulation-data-tgsim" target="_blank" rel="noopener noreferrer">[data]</a></span><span class="pub-venue">TRR (2024)</span></div></li>
+                <li><div class="pub-row"><span class="pub-title">"Utility-Guided Residual Multi-Agent Reinforcement Learning for Closed-Loop Interactive Driving" <a class="link-note" href="https://github.com/pebeigi/U-ResMARL" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">RSS 2027 (submitted)</span></div></li>
+                <li><div class="pub-row"><span class="pub-title">"Motion as Communication: Plan-Conditioned Diffusion World Models for Negotiation at Unprotected Conflict Points" <a class="link-note" href="https://openreview.net/pdf?id=pYTJAUmeKJ" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/pebeigi/MaC-PDWM" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">RSS 2027 (submitted); IROS 2026 (<a class="venue-link" href="https://worldmodelworkshop.github.io" target="_blank" rel="noopener noreferrer">Workshop</a>)</span></div></li>
+                <li><div class="pub-row"><span class="pub-title">"Planning With Imperfect Data: An OSM-Aware Adaptive-Horizon Planner for Pedestrian Safety Under Perception Degradation" <a class="link-note" href="https://github.com/ahmadmnsourr/osm-aware-adaptive-horizon-planning" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">IEEE IV 2027 (submitted)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Toward Autonomous Driving in Weak-Lane Freeway Traffic: A Naturalistic Trajectory Dataset and Comparative Evaluation of Interaction Models" <a class="link-note" href="https://github.com/pebeigi/AD-in-Weak-Lane-Traffic" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">TR-C (under review)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Empirically Calibrated Differential Games for Simulating Driver Interactions" <a class="link-note" href="https://arxiv.org/abs/2610.32276" target="_blank" rel="noopener noreferrer">[arXiv]</a> <a class="link-note" href="https://catalog.data.gov/dataset/third-generation-simulation-data-tgsim-foggy-bottom-trajectories" target="_blank" rel="noopener noreferrer">[data]</a></span><span class="pub-venue">IEEE T-ITS (under review) - Oral at INFORMS (2026)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Complete Street Design informed by Multi-Agent Simulation" <a class="link-note" href="https://arxiv.org/abs/2610.27509" target="_blank" rel="noopener noreferrer">[arXiv]</a></span><span class="pub-venue">TRR (under review)</span></div></li>
+                <li><div class="pub-row"><span class="pub-title">"Bridging Perception, Planning and Control: A System-Level Validation for Longitudinal Autonomous Driving" <a class="link-note" href="https://openreview.net/pdf?id=cyqvgtoDfs" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/pebeigi/AV-SysVal" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">IROS 2026 (<a class="venue-link" href="https://sites.google.com/asu.edu/bemhat-iros26/home?authuser=0" target="_blank" rel="noopener noreferrer">Workshop</a>)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Deep Reinforcement Learning Under Partial Observability: Co-Simulation and Penetration-Aware Policy Learning for Traffic Control" <a class="link-note" href="https://ieeexplore.ieee.org/abstract/document/11758342" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/pebeigi/PAPL-TSC" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">IEEE VTC Fall (2026)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Diffusion Process-Based Model for Network Trajectory Propagation" <a class="link-note" href="https://doi.org/10.1109/TITS.2026.3655561" target="_blank" rel="noopener noreferrer">[pdf]</a></span><span class="pub-venue">IEEE T-ITS (2026)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Percolation-Based Cloud Computing Framework for Network Reliability Assessment" <a class="link-note" href="https://doi.org/10.1109/ICMI65310.2025.11139838" target="_blank" rel="noopener noreferrer">[pdf]</a></span><span class="pub-venue">IEEE ICMI (2025)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"A Hybrid Genetic Algorithm and Reinforcement Learning Approach for Vulnerable Road User Modeling" <a class="link-note" href="https://github.com/pebeigi/Paper_GA_RL_VRU_Calibration" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">TRR (2026)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"A Deep Reinforcement Learning Control to Explore Impact of V2X Connectivity on Intersection Performance" <a class="link-note" href="https://doi.org/10.1177/03611981251384965" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/wissamsleiman/Deep-Reinforcement-Learning-for-Traffic-Signal-Control" target="_blank" rel="noopener noreferrer">[code]</a></span><span class="pub-venue">TRR (2025)</span></div></li>
+<li><div class="pub-row"><span class="pub-title">"Third Generation Simulation Dataset" <a class="link-note" href="https://doi.org/10.1177/03611981241257257" target="_blank" rel="noopener noreferrer">[pdf]</a> <a class="link-note" href="https://github.com/ylinzhang12/TGSIM-trajectory-pipeline" target="_blank" rel="noopener noreferrer">[code]</a> <a class="link-note" href="https://catalog.data.gov/dataset/third-generation-simulation-data-tgsim" target="_blank" rel="noopener noreferrer">[data.gov]</a></span><span class="pub-venue">TRR (2024)</span></div></li>
               </ul>
             </section>
             <section class="section">
               <h2>Service</h2>
               <ul class="service-list">
                 <li><strong>Session Chair,</strong> IEEE VTC</li>
-                <li><strong>Reviewer:</strong> NeurIPS; IEEE/RSJ IROS; IEEE/CVF WACV; IEEE T-ITS; IEEE VTC; IEEE IV; Transportation Research Part C; and many more</li>
+                <li><strong>Reviewer:</strong> NeurIPS; IEEE/RSJ IROS; IEEE/CVF WACV; IEEE T-ITS; IEEE VTC; IEEE IV; Transportation Research Part C</li>
               </ul>
             </section>
         </div>
       </main>
-      <section class="section publication-footnotes" aria-label="Workshop notes">
-        <ol>
-          <li id="note-robowomo">Lightning Presentation and Poster at <a href="https://worldmodelworkshop.github.io" target="_blank" rel="noopener noreferrer">RoBoWoMo Workshop</a>.</li>
-          <li id="note-bemhat">Spotlight Presentation and Poster at <a href="https://sites.google.com/asu.edu/bemhat-iros26/home?authuser=0" target="_blank" rel="noopener noreferrer">BEMHAT Workshop</a>.</li>
-        </ol>
-      </section>
     </div>
   </body>
 </html>
